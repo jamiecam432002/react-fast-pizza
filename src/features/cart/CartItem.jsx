@@ -3,7 +3,8 @@ import { formatCurrency } from '../../utils/helpers';
 import DeleteItem from './DeleteItem';
 
 function CartItem({ item }) {
-  const { pizzaId, name, quantity, totalPrice } = item;
+  const { id, name, quantity, totalPrice } = item;
+  console.log(`this is the item from the Cart Item component ${item.id}`);
 
   return (
     <li className="py-3 sm:flex sm:items-center sm:justify-between">
@@ -12,7 +13,7 @@ function CartItem({ item }) {
       </p>
       <div className="flex items-center justify-between sm:gap-6">
         <p className="text-sm font-bold">{formatCurrency(totalPrice)}</p>
-        <DeleteItem pizzaId={pizzaId} type="small">
+        <DeleteItem pizzaId={id} type="small">
           Delete
         </DeleteItem>
       </div>
